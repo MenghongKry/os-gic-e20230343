@@ -1,0 +1,12 @@
+grep '^ready,' data/events.csv | tee evidence/selected.txt
+grep '^ready,' data/events.csv | cut -d, -f2 | tee evidence/fields.txt
+grep '^ready,' data/events.csv | wc -l > evidence/normal.txt
+printf 'status,count\ndone,2\n' > data/no-match.csv
+cp -- data/events.csv data/changed.csv
+printf 'ready,7\nready-late,99\n' >> data/changed.csv
+grep '^ready,' data/no-match.csv | wc -l > evidence/edge.txt
+grep '^ready,' data/changed.csv | wc -l >> evidence/edge.txt
+cat data/missing.csv > evidence/stdout.txt 2> evidence/stderr.txt
+echo $? > evidence/status.txt
+grep '^ready,' data/garden.csv | tee evidence/checkpoint-selected.txt
+grep '^ready,' data/garden.csv | wc -l > checkpoint.txt

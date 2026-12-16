@@ -1,0 +1,8 @@
+status,count
+ready,6
+pass,4
+ready,3
+pass,1
+ready,2
+ready-late,98
+cat: data/missing.csv: No such file or directory
