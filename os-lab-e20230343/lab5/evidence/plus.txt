@@ -1,0 +1,20 @@
+worker 8 finished
+worker 2 finished
+A result=6 B result=16
+main finishing
+exit=0
+worker 8 finished
+worker 2 finished
+A result=6 B result=16
+main finishing
+exit=0
+worker 8 finished
+worker 2 finished
+A result=6 B result=16
+main finishing
+exit=0
+Plus: I deleted only B's join. All 3 runs printed B result=16 (full value).
+That is luck: B (2 steps, ~40 ms) finished before A (3 steps, ~60 ms), so B was
+already done while main waited in A's join. If B were slower than A, or the
+machine busy, main could read b.result early and print 0 or 8. Passing runs do
+not prove there is no race; only B's join guarantees the result.
